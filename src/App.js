@@ -14,17 +14,19 @@ function App() {
   return (
     <AuthProvider>
       <Router>
-        <main>
+        <div className="site-shell">
           <NavBar />
-          <Switch>
-            <Route exact path="/" component={Home} />
-            <Route path="/portfolio" component={Portfolio} />
-            <Route path="/contact" component={Contact} />
-            <Route path="/login" component={Login} />
-            <PrivateRoute path="/admin" component={Admin} />
-          </Switch>
-        </main>
-        <PageFooter />
+          <main>
+            <Switch>
+              <Route exact path="/" component={Home} />
+              <Route path="/portfolio" component={Portfolio} />
+              <Route path="/contact" component={Contact} />
+              <Route path="/login" component={Login} />
+              <PrivateRoute path="/admin" component={Admin} />
+            </Switch>
+          </main>
+          <PageFooter />
+        </div>
       </Router>
     </AuthProvider>
   );

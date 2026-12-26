@@ -1,6 +1,6 @@
 {
   "short_name": "Gary Llil",
-  "name": "About Gary Llil",
+  "name": "Gary Llil — Database & Full-Stack Software Engineer",
   "icons": [
     {
       "src": "images/f11837c0-a58e-41ee-a350-0d5cba8894b0_200x200.png",
@@ -10,6 +10,6 @@
   ],
   "start_url": "https://garyllil.com/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#0f3d4c",
+  "background_color": "#f3f5f7"
 }

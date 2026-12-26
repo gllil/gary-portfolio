@@ -1,34 +1,20 @@
 import React, { useState } from "react";
 import { functions } from "../../firebase/config";
-import "materialize-css";
-import { TextInput, Textarea } from "react-materialize";
-// import axios from "axios";
+import { profile } from "../../data/profile";
 
-// const nodemailer = require("nodemailer");
-
-function Contact() {
-  const [formDisplay, setFormDisplay] = useState({
-    attr: "block",
-  });
-  const [modalDisplay, setModalDisplay] = useState({
-    attr: "none",
-  });
-  const [validated, setValidated] = useState(false);
-  const [formObject, setFormOject] = useState({
+function Contact({ embedded = false }) {
+  const [sent, setSent] = useState(false);
+  const [formObject, setFormObject] = useState({
     name: "",
     email: "",
     message: "",
   });
 
-  // const emailRef = firestore().collection("messageDetails");
-
   function handleInputChange(event) {
-    setFormOject({
+    setFormObject({
       ...formObject,
       [event.target.name]: event.target.value,
     });
-
-    console.log(formObject);
   }
 
   function handleSubmit(event) {
@@ -38,87 +24,103 @@ function Contact() {
     if (form.checkValidity() === false) {
       event.preventDefault();
       event.stopPropagation();
+      return;
     }
 
     const contactEmail = functions.httpsCallable("contactEmail");
 
-    contactEmail(formObject).then((res) => {
-      console.log(res);
-      setValidated(true);
-      setModalDisplay({ attr: "block" });
-      setFormDisplay({ attr: "none" });
-      window.location.reload(false);
+    contactEmail(formObject).then(() => {
+      setSent(true);
     });
+  }
 
-    // emailRef.add(formObject).then(() => {});
-    // axios.post("/api/sendMail", formObject);
+  const content = (
+    <div className="contact-layout">
+      <div>
+        <p className="contact-copy">
+          I am based in {profile.location} and open to software engineering
+          conversations. Email is the fastest way to reach me.
+        </p>
+        <div className="contact-links">
+          <a className="btn-primary" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
+          <a
+            className="btn-ghost"
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a
+            className="btn-ghost"
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+      <div className="contact-panel">
+        {sent ? (
+          <h3>Message sent successfully</h3>
+        ) : (
+          <form className="contact-form-modern" onSubmit={handleSubmit}>
+            <label htmlFor="name">
+              Full Name
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Your name"
+                onChange={handleInputChange}
+                required
+              />
+            </label>
+            <label htmlFor="email">
+              Email
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="email@example.com"
+                onChange={handleInputChange}
+                required
+              />
+            </label>
+            <label htmlFor="message">
+              Message
+              <textarea
+                id="message"
+                name="message"
+                maxLength={500}
+                placeholder="How can I help?"
+                onChange={handleInputChange}
+                required
+              />
+            </label>
+            <button className="btn-primary" type="submit">
+              Send Message
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+
+  if (embedded) {
+    return content;
   }
 
   return (
-    <div>
-      <div className="container">
-        <div className="row contact-form">
-          <h4 className="proj-description-title center">Contact Me</h4>
-          <form
-            className="col s12 "
-            id="contact-form"
-            validated={validated}
-            onSubmit={handleSubmit}
-            style={{ display: formDisplay.attr }}
-          >
-            <div className="row text-black">
-              <TextInput
-                id="name"
-                name="name"
-                label="Full Name"
-                placeholder="Ex: John Doe"
-                s={12}
-                onChange={handleInputChange}
-                required
-              />
-            </div>
-
-            <div className="row text-black">
-              <TextInput
-                email
-                name="email"
-                id="email"
-                label="Email"
-                placeholder="email@example.com"
-                validate
-                s={12}
-                onChange={handleInputChange}
-                required
-              />
-            </div>
-
-            <div className="row text-black">
-              <Textarea
-                data-length={500}
-                name="message"
-                id="message"
-                label="Message"
-                s={12}
-                validate
-                onChange={handleInputChange}
-                required
-              />
-            </div>
-
-            <button
-              className="btn waves-effect waves-light grey darken-1 right emailBtn"
-              type="submit"
-            >
-              Submit
-              <i className="material-icons right">send</i>
-            </button>
-          </form>
-
-          <div style={{ display: modalDisplay.attr }} className="center">
-            <h3>Message Sent Successfully</h3>
-          </div>
-        </div>
+    <div className="page-wrap">
+      <div className="page-hero">
+        <p className="eyebrow">Contact</p>
+        <h1 className="page-title">Let’s talk</h1>
       </div>
+      <section className="section">{content}</section>
     </div>
   );
 }
