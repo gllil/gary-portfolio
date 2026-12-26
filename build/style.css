@@ -1,8 +1,7 @@
 body {
-  background-color: #5dbcd2;
+  background-color: #f3f5f7;
   display: flex;
   min-height: 100vh;
   flex-direction: column;
-  position: relative;
-  padding-bottom: 163.25px;
+  margin: 0;
 }

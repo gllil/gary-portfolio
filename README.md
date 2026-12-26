@@ -1,13 +1,27 @@
-# Gary's Portfolio
+# Gary Llil Portfolio
 
-# Description
+Personal portfolio for Gary Llil, Database & Full-Stack Software Engineer.
 
-This will be my main about me page. You will find my out a little bit about me and and will see my portfolio of work I have done currently. This was built on React.js The contact page is fully functional.
+## Live site
 
-# Link
+- https://garyllil.com/
+- https://portfolio-4113a.web.app/
 
-https://garyllil.com/
+## Resume
 
-# Image
+The current 2026 resume is served from `public/Gary_Llil_Resume.pdf`.
 
-<img src="https://github.com/gllil/main-about-me/blob/master/public/assets/UpdatedAboutMe.PNG">
+## Local development
+
+```bash
+npm install
+npm start
+```
+
+## Production build
+
+```bash
+npm run build
+```
+
+Firebase Hosting serves the `build/` directory (`firebase.json`). There is no GitHub Actions deploy workflow in this repository; deploys are done with the Firebase CLI (`firebase deploy`).
